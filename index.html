@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#ffffff">
+
+    <meta name="description" content="TPCS Student Payment Verification">
+
+    <title>TPCS | Payment Verification</title>
+
+    <link rel="icon" href="logo.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+
+
+    <section class="verify_page">
+
+        <style>
+            @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body {
+                font-family: 'Inter', sans-serif;
+                background: #edf4ff;
+                color: #0f172a;
+            }
+
+
+
+            /* ==========================
+   PAGE
+========================== */
+
+            .verify_page {
+
+                min-height: 100vh;
+
+                display: flex;
+                justify-content: center;
+                align-items: center;
+
+                padding: 22px;
+
+                position: relative;
+
+                overflow: hidden;
+
+                background:
+                    radial-gradient(circle at top left, #3b82f620 0%, transparent 35%),
+                    radial-gradient(circle at bottom right, #38bdf815 0%, transparent 35%),
+                    linear-gradient(135deg, #eef5ff, #f7fbff, #edf4ff);
+
+            }
+
+
+
+            /* ==========================
+   BACKGROUND DECORATION
+========================== */
+
+            .verify_background_circle {
+
+                position: absolute;
+
+                border-radius: 50%;
+
+                filter: blur(8px);
+
+                pointer-events: none;
+
+            }
+
+
+            .circle_one {
+
+                width: 320px;
+                height: 320px;
+
+                background: #2563eb18;
+
+                top: -120px;
+                right: -120px;
+
+            }
+
+
+            .circle_two {
+
+                width: 260px;
+                height: 260px;
+
+                background: #0ea5e918;
+
+                bottom: -100px;
+                left: -80px;
+
+            }
+
+
+
+            /* ==========================
+   MAIN CONTAINER
+========================== */
+
+            .verify_container {
+
+                width: 100%;
+                max-width: 470px;
+
+                position: relative;
+                z-index: 5;
+
+                padding: 34px 24px;
+
+                border-radius: 30px;
+
+                background: rgba(255, 255, 255, .62);
+
+                backdrop-filter: blur(25px);
+                -webkit-backdrop-filter: blur(25px);
+
+                border: 1px solid rgba(255, 255, 255, .65);
+
+                box-shadow:
+
+                    0 25px 60px rgba(15, 23, 42, .10),
+
+                    0 8px 20px rgba(15, 23, 42, .05);
+
+                overflow: hidden;
+
+            }
+
+
+
+            .verify_container::before {
+
+                content: "";
+
+                position: absolute;
+
+                width: 180px;
+                height: 180px;
+
+                border-radius: 50%;
+
+                background: #3b82f610;
+
+                top: -60px;
+                right: -60px;
+
+            }
+
+
+            .verify_container::after {
+
+                content: "";
+
+                position: absolute;
+
+                width: 140px;
+                height: 140px;
+
+                border-radius: 50%;
+
+                background: #0ea5e910;
+
+                left: -60px;
+                bottom: -60px;
+
+            }
+
+
+
+            /* ==========================
+   HEADER
+========================== */
+
+            .verify_top {
+
+                position: relative;
+
+                z-index: 2;
+
+            }
+
+
+
+            .verify_logo_box {
+
+                width: 82px;
+                height: 82px;
+
+                margin: auto;
+
+                border-radius: 22px;
+
+                background: white;
+
+                display: flex;
+                justify-content: center;
+                align-items: center;
+
+                box-shadow:
+
+                    0 12px 30px rgba(15, 23, 42, .08);
+
+                margin-bottom: 24px;
+
+            }
+
+
+
+            .verify_logo {
+
+                width: 58px;
+                height: 58px;
+                object-fit: contain;
+
+            }
+
+
+
+            .verify_system {
+
+                text-align: center;
+
+            }
+
+
+
+            .verify_badge {
+
+                display: inline-flex;
+
+                align-items: center;
+
+                padding: 9px 18px;
+
+                border-radius: 50px;
+
+                background: #dbeafe;
+
+                color: #1d4ed8;
+
+                font-size: 12px;
+
+                font-weight: 700;
+
+                letter-spacing: 1px;
+
+                text-transform: uppercase;
+
+                margin-bottom: 22px;
+
+            }
+
+
+
+            .verify_system h1 {
+
+                font-size: 32px;
+
+                font-weight: 800;
+
+                line-height: 1.2;
+
+                color: #0f172a;
+
+                margin-bottom: 14px;
+
+            }
+
+
+
+            .verify_system p {
+
+                max-width: 360px;
+
+                margin: auto;
+
+                color: #64748b;
+
+                line-height: 1.9;
+
+                font-size: 15px;
+
+            }
+
+
+
+            /* ==========================
+   DIVIDER
+========================== */
+
+            .verify_divider {
+
+                width: 100%;
+
+                height: 1px;
+
+                background: linear-gradient(to right,
+                        transparent,
+                        #cbd5e1,
+                        transparent);
+
+                margin: 32px 0;
+
+            }
+
+            /* ==========================
+   FORM
+========================== */
+
+            .verify_form {
+                display: flex;
+                flex-direction: column;
+                gap: 22px;
+                position: relative;
+                z-index: 2;
+            }
+
+            .input_box label {
+                display: block;
+                margin-bottom: 10px;
+                color: #334155;
+                font-size: 14px;
+                font-weight: 600;
+            }
+
+            .input_wrapper {
+                position: relative;
+            }
+
+            .input_wrapper i {
+                position: absolute;
+                left: 18px;
+                top: 50%;
+                transform: translateY(-50%);
+                color: #64748b;
+                font-size: 16px;
+                transition: .3s;
+                pointer-events: none;
+            }
+
+            .input_wrapper input,
+            .input_wrapper select {
+
+                width: 100%;
+                height: 58px;
+
+                border-radius: 16px;
+
+                border: 1px solid rgba(148, 163, 184, .28);
+
+                background: rgba(255, 255, 255, .82);
+
+                backdrop-filter: blur(10px);
+
+                outline: none;
+
+                transition: .3s;
+
+                font-size: 15px;
+
+                color: #0f172a;
+
+            }
+
+            .input_wrapper input {
+
+                padding-left: 50px;
+                padding-right: 16px;
+
+            }
+
+            .input_wrapper select {
+
+                padding: 0 16px 0 50px;
+
+                appearance: none;
+                -webkit-appearance: none;
+                -moz-appearance: none;
+
+                cursor: pointer;
+
+            }
+
+            .input_wrapper input::placeholder {
+                color: #94a3b8;
+            }
+
+            .input_wrapper input:focus,
+            .input_wrapper select:focus {
+
+                background: white;
+
+                border-color: #2563eb;
+
+                box-shadow:
+                    0 0 0 4px rgba(37, 99, 235, .12);
+
+            }
+
+            .input_wrapper:focus-within i {
+
+                color: #2563eb;
+
+            }
+
+
+
+            /* ==========================
+   BUTTON
+========================== */
+
+            .verify_btn {
+
+                width: 100%;
+                height: 60px;
+
+                margin-top: 8px;
+
+                border: none;
+
+                border-radius: 18px;
+
+                background: linear-gradient(135deg, #162f41, #1d4ed8);
+
+                color: white;
+
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                gap: 10px;
+
+                font-size: 16px;
+                font-weight: 700;
+
+                cursor: pointer;
+
+                transition: .35s;
+
+                box-shadow:
+                    0 15px 35px rgba(37, 99, 235, .28);
+
+            }
+
+            .verify_btn:hover {
+
+                transform: translateY(-3px);
+
+                box-shadow:
+                    0 20px 45px rgba(37, 99, 235, .35);
+
+            }
+
+            .verify_btn:active {
+
+                transform: scale(.98);
+
+            }
+
+
+
+            /* ==========================
+   NOTICE
+========================== */
+
+            .verify_notice {
+
+                display: flex;
+                gap: 16px;
+
+                margin-top: 28px;
+
+                padding: 18px;
+
+                border-radius: 18px;
+
+                background: rgba(255, 255, 255, .55);
+
+                border: 1px solid rgba(148, 163, 184, .18);
+
+                backdrop-filter: blur(15px);
+
+            }
+
+            .verify_notice_icon {
+
+                width: 44px;
+                height: 44px;
+
+                flex-shrink: 0;
+
+                border-radius: 14px;
+
+                background: #dbeafe;
+
+                display: flex;
+                justify-content: center;
+                align-items: center;
+
+                color: #2563eb;
+
+                font-size: 18px;
+
+            }
+
+            .verify_notice_text h4 {
+
+                font-size: 15px;
+
+                margin-bottom: 6px;
+
+                color: #0f172a;
+
+            }
+
+            .verify_notice_text p {
+
+                font-size: 13px;
+
+                color: #64748b;
+
+                line-height: 1.7;
+
+            }
+
+
+
+            /* ==========================
+   FOOTER
+========================== */
+
+            .verify_footer {
+
+                margin-top: 26px;
+
+                text-align: center;
+
+                padding-top: 22px;
+
+                border-top: 1px solid rgba(148, 163, 184, .18);
+
+            }
+
+            .verify_footer span {
+
+                display: block;
+
+                font-size: 14px;
+
+                font-weight: 700;
+
+                color: #0f172a;
+
+            }
+
+            .verify_footer small {
+
+                display: block;
+
+                margin-top: 6px;
+
+                color: #64748b;
+
+                font-size: 12px;
+
+            }
+
+
+
+            /* ==========================
+   ANIMATION
+========================== */
+
+            .verify_container {
+
+                animation: verifyFade .6s ease;
+
+            }
+
+            @keyframes verifyFade {
+
+                from {
+
+                    opacity: 0;
+
+                    transform: translateY(25px);
+
+                }
+
+                to {
+
+                    opacity: 1;
+
+                    transform: translateY(0);
+
+                }
+
+            }
+
+
+
+            /* ==========================
+   MOBILE
+========================== */
+
+            @media(max-width:480px) {
+
+                .verify_page {
+
+                    padding: 16px;
+
+                }
+
+                .verify_container {
+
+                    padding: 26px 18px;
+
+                    border-radius: 24px;
+
+                }
+
+                .verify_logo_box {
+
+                    width: 70px;
+                    height: 70px;
+
+                }
+
+                .verify_logo {
+
+                    width: 50px;
+                    height: 50px;
+
+                }
+
+                .verify_badge {
+
+                    font-size: 11px;
+
+                    padding: 8px 14px;
+
+                }
+
+                .verify_system h1 {
+
+                    font-size: 27px;
+
+                }
+
+                .verify_system p {
+
+                    font-size: 14px;
+
+                }
+
+                .verify_btn {
+
+                    height: 56px;
+
+                }
+
+                .verify_notice {
+
+                    padding: 15px;
+
+                    gap: 12px;
+
+                }
+
+                .verify_notice_icon {
+
+                    width: 38px;
+                    height: 38px;
+
+                    font-size: 15px;
+
+                }
+
+            }
+
+            /* ===========================
+   Verification Success Card
+=========================== */
+
+            #uploadSection {
+                display: none;
+                margin-top: 20px;
+                padding: 22px;
+                background: #ffffff;
+                border: 1px solid #e5e7eb;
+                border-radius: 22px;
+                box-shadow: 0 10px 25px rgba(0, 0, 0, .06);
+                animation: fadeIn .35s ease;
+            }
+
+            #uploadSection h2 {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                font-size: 22px;
+                font-weight: 700;
+                color: #16a34a;
+                margin-bottom: 22px;
+            }
+
+            #uploadSection h2::before {
+                content: "✔";
+                width: 34px;
+                height: 34px;
+                border-radius: 50%;
+                background: #dcfce7;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 17px;
+            }
+
+            .student_details {
+                background: #f9fafb;
+                border: 1px solid #ececec;
+                border-radius: 18px;
+                padding: 18px;
+                margin-bottom: 22px;
+            }
+
+            .student_details p {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 12px 0;
+                font-size: 15px;
+                border-bottom: 1px solid #ececec;
+            }
+
+            .student_details p:last-child {
+                border-bottom: none;
+            }
+
+            .student_details strong {
+                color: #374151;
+                font-weight: 600;
+            }
+
+            .student_details span {
+                color: #111827;
+                font-weight: 700;
+                text-align: right;
+                max-width: 55%;
+                word-break: break-word;
+            }
+
+            #receiptImage {
+                width: 100%;
+                padding: 14px;
+                border: 2px dashed #d1d5db;
+                border-radius: 16px;
+                background: #fafafa;
+                cursor: pointer;
+                margin-top: 8px;
+                transition: .3s;
+            }
+
+            #receiptImage:hover {
+                border-color: #16a34a;
+                background: #f0fdf4;
+            }
+
+            #receiptImage::file-selector-button {
+                border: none;
+                background: #16a34a;
+                color: #fff;
+                padding: 10px 18px;
+                border-radius: 10px;
+                cursor: pointer;
+                margin-right: 14px;
+                font-weight: 600;
+            }
+
+            #uploadSection .verify_btn {
+                margin-top: 24px;
+            }
+
+            @keyframes fadeIn {
+
+                from {
+                    opacity: 0;
+                    transform: translateY(20px);
+                }
+
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+
+            }
+
+            .popup_overlay {
+
+                position: fixed;
+
+                top: 0;
+
+                left: 0;
+
+                width: 100%;
+
+                height: 100%;
+
+                background: rgba(0, 0, 0, .45);
+
+                display: none;
+
+                justify-content: center;
+
+                align-items: center;
+
+                z-index: 99999;
+
+                padding: 20px;
+
+            }
+
+            .popup_box {
+
+                width: 100%;
+
+                max-width: 340px;
+
+                background: #fff;
+
+                border-radius: 22px;
+
+                padding: 28px;
+
+                text-align: center;
+
+                animation: popupShow .25s ease;
+
+                box-shadow: 0 20px 40px rgba(0, 0, 0, .2);
+
+            }
+
+            .popup_icon {
+
+                width: 70px;
+
+                height: 70px;
+
+                margin: auto;
+
+                border-radius: 50%;
+
+                display: flex;
+
+                align-items: center;
+
+                justify-content: center;
+
+                font-size: 34px;
+
+                font-weight: 700;
+
+                margin-bottom: 18px;
+
+            }
+
+            .popup_box h3 {
+
+                margin-bottom: 10px;
+
+                font-size: 22px;
+
+                color: #111827;
+
+            }
+
+            .popup_box p {
+
+                font-size: 15px;
+
+                line-height: 1.6;
+
+                color: #6b7280;
+
+                margin-bottom: 24px;
+
+            }
+
+            .popup_btn {
+
+                width: 100%;
+
+                padding: 14px;
+
+                border: none;
+
+                border-radius: 12px;
+
+                background: #0f766e;
+
+                color: #fff;
+
+                font-size: 16px;
+
+                font-weight: 600;
+
+                cursor: pointer;
+
+            }
+
+            .popup_btn:hover {
+
+                opacity: .9;
+
+            }
+
+            @keyframes popupShow {
+
+                from {
+
+                    transform: scale(.8);
+
+                    opacity: 0;
+
+                }
+
+                to {
+
+                    transform: scale(1);
+
+                    opacity: 1;
+
+                }
+
+            }
+        </style>
+
+        <div class="verify_background_circle circle_one"></div>
+        <div class="verify_background_circle circle_two"></div>
+
+        <div class="verify_container">
+
+            <div class="verify_top">
+
+
+
+                <div class="verify_system">
+
+
+
+                    <h1>
+                        Student Payment Verification
+                    </h1>
+
+                    <p>
+                        Verify your payment by providing your academic details below. All submitted information is
+                        securely processed through the TPCS verification platform.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="verify_divider"></div>
+
+
+
+            <form class="verify_form" id="verifyForm">
+
+                <div class="input_box">
+
+                    <label>
+
+                        Academic Year
+
+                    </label>
+
+                    <div class="input_wrapper">
+
+                        <i class="fa-solid fa-graduation-cap"></i>
+
+                        <select id="verifyYear">
+
+                            <option value="">
+                                Select Year
+                            </option>
+
+                            <option value="firstYearStudents">
+                                First Year
+                            </option>
+
+                            <option value="secondYearStudents">
+                                Second Year
+                            </option>
+
+                            <option value="thirdYearStudents">
+                                Third Year
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="input_box">
+
+                    <label>
+
+                        Student Number
+
+                    </label>
+
+                    <div class="input_wrapper">
+
+                        <i class="fa-solid fa-id-card"></i>
+
+                        <input type="text" id="studentNumber" placeholder="Eg: 3052">
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="input_box">
+
+                    <label>
+
+                        Verification Code
+
+                    </label>
+
+                    <div class="input_wrapper">
+
+                        <i class="fa-solid fa-shield-halved"></i>
+
+                        <input type="text" id="verificationCode" placeholder="Enter verification code">
+
+                    </div>
+
+                </div>
+
+
+
+                <button type="button" class="verify_btn" onclick="verifyStudent()">
+
+                    <span>
+
+                        Verify Payment
+
+                    </span>
+
+                </button>
+
+            </form>
+
+
+            <div id="uploadSection" style="display:none; margin-top:30px;">
+
+                <h2>Verification Successful</h2>
+
+                <div class="student_details">
+
+                    <p>
+                        <strong>Registration Number:</strong>
+                        <span id="showRegistration"></span>
+                    </p>
+
+                    <p>
+                        <strong>Student Name:</strong>
+                        <span id="showName"></span>
+                    </p>
+
+                    <p>
+                        <strong>Payment Category:</strong>
+                        <span id="showCategory"></span>
+                    </p>
+
+                </div>
+
+                <div class="input_box">
+
+                    <label>Upload Receipt</label>
+
+                    <input type="file" id="receiptImage" accept="image/*">
+
+                </div>
+
+                <button class="verify_btn" onclick="submitReceipt()">
+
+                    Submit Payment
+
+                </button>
+
+            </div>
+
+
+
+            <div class="verify_footer">
+
+                <span>
+                    Tourism Payment Confirmation System
+                </span>
+
+                <small>
+                    Academic Digital Verification Platform
+                </small>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <div id="popupOverlay" class="popup_overlay">
+
+        <div class="popup_box">
+
+            <div id="popupIcon" class="popup_icon">✓</div>
+
+            <h3 id="popupTitle"></h3>
+
+            <p id="popupMessage"></p>
+
+            <button onclick="closePopup()" class="popup_btn">
+
+                OK
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- Firebase Module Script -->
+
+    <script type="module">
+
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-app.js";
+
+        import {
+            getFirestore,
+            collection,
+            query,
+            where,
+            getDocs,
+            addDoc,
+            serverTimestamp,
+            deleteDoc,
+            doc
+        } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js";
+
+
+        const firebaseConfig = {
+
+            apiKey: "AIzaSyC_IYj5k6TQhOgR2_dayL9BROef6M81KIk",
+
+            authDomain: "tpcs-e6b64.firebaseapp.com",
+
+            projectId: "tpcs-e6b64",
+
+            storageBucket: "tpcs-e6b64.firebasestorage.app",
+
+            messagingSenderId: "650125374204",
+
+            appId: "1:650125374204:web:7a9060c31be9d72dfe5d79"
+
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        window.db = db;
+        window.collection = collection;
+        window.query = query;
+        window.where = where;
+        window.getDocs = getDocs;
+        window.addDoc = addDoc;
+        window.serverTimestamp = serverTimestamp;
+        window.deleteDoc = deleteDoc;
+        window.doc = doc;
+        console.log("Firebase Ready");
+
+
+    </script>
+
+
+    <script>
+        async function verifyStudent() {
+
+            const year = document.getElementById("verifyYear").value;
+
+            const student = document.getElementById("studentNumber").value.trim();
+
+            const code = document.getElementById("verificationCode").value.trim();
+
+            if (year === "") {
+
+                showError("Please select study year.");
+
+
+                return;
+
+            }
+
+            if (student === "") {
+
+                showError("Please enter your student number");
+
+                return;
+
+            }
+
+            if (code === "") {
+
+                showError("Please enter your verification codes");
+
+                return;
+
+            }
+
+            const q = window.query(
+
+                window.collection(window.db, "verificationCodes"),
+
+                window.where("academicYear", "==", year),
+
+                window.where("studentNumber", "==", student),
+
+                window.where("verificationCode", "==", Number(code))
+
+            );
+
+            const snapshot = await window.getDocs(q);
+
+            if (snapshot.empty) {
+
+                showError("Invalid student number or verification code.");
+
+                return;
+
+            }
+
+            const matchedDoc = snapshot.docs[0];
+
+            const data = matchedDoc.data();
+
+            window.verifiedStudent = data;
+
+            window.verificationDocId = matchedDoc.id;
+
+            document.getElementById("showRegistration").textContent = data.registrationNumber;
+
+            document.getElementById("showName").textContent = data.studentName;
+
+            document.getElementById("showCategory").textContent = data.paymentCategory;
+
+            document.getElementById("verifyForm").style.display = "none";
+
+            document.getElementById("uploadSection").style.display = "block";
+
+        }
+
+
+        async function submitReceipt() {
+
+            const receipt = document.getElementById("receiptImage").files[0];
+
+            if (!receipt) {
+
+                showError("Please upload your payment receipt.");
+
+
+                return;
+
+            }
+
+            const compressedImage = await compressImage(receipt);
+
+            const student = window.verifiedStudent;
+
+            await window.addDoc(
+
+                window.collection(window.db, "paymentRecords"),
+
+                {
+
+                    registrationNumber: student.registrationNumber,
+
+                    studentNumber: student.studentNumber,
+
+                    studentName: student.studentName,
+
+                    academicYear: student.academicYear,
+
+                    paymentCategory: student.paymentCategory,
+
+                    verificationCode: student.verificationCode,
+
+                    receiptImage: compressedImage,
+
+                    submittedAt: window.serverTimestamp()
+
+                }
+            );
+
+            await window.deleteDoc(
+                window.doc(
+                    window.db,
+                    "verificationCodes",
+                    window.verificationDocId
+                )
+            );
+
+            showSuccess("Payment submitted successfully!");
+
+            setTimeout(() => {
+
+                window.location.href = "index.html";
+
+            }, 2000);
+
+        }
+
+
+
+
+        function compressImage(file) {
+
+            return new Promise((resolve) => {
+
+                const reader = new FileReader();
+
+                reader.readAsDataURL(file);
+
+                reader.onload = function (event) {
+
+                    const img = new Image();
+
+                    img.src = event.target.result;
+
+                    img.onload = function () {
+
+                        const canvas = document.createElement("canvas");
+
+                        const ctx = canvas.getContext("2d");
+
+                        const maxWidth = 900;
+
+                        let width = img.width;
+
+                        let height = img.height;
+
+                        if (width > maxWidth) {
+
+                            height *= maxWidth / width;
+
+                            width = maxWidth;
+
+                        }
+
+                        canvas.width = width;
+
+                        canvas.height = height;
+
+                        ctx.drawImage(img, 0, 0, width, height);
+
+                        const compressed = canvas.toDataURL("image/jpeg", 0.6);
+
+                        resolve(compressed);
+
+                    };
+
+                };
+
+            });
+
+        }
+
+
+        function showSuccess(message) {
+
+            document.getElementById("popupOverlay").style.display = "flex";
+
+            document.getElementById("popupIcon").innerHTML = "✓";
+
+            document.getElementById("popupIcon").style.background = "#dcfce7";
+
+            document.getElementById("popupIcon").style.color = "#16a34a";
+
+            document.getElementById("popupTitle").innerHTML = "Success";
+
+            document.getElementById("popupMessage").innerHTML = message;
+
+        }
+
+        function showError(message) {
+
+            document.getElementById("popupOverlay").style.display = "flex";
+
+            document.getElementById("popupIcon").innerHTML = "✕";
+
+            document.getElementById("popupIcon").style.background = "#fee2e2";
+
+            document.getElementById("popupIcon").style.color = "#dc2626";
+
+            document.getElementById("popupTitle").innerHTML = "Error";
+
+            document.getElementById("popupMessage").innerHTML = message;
+
+        }
+
+        function closePopup() {
+
+            document.getElementById("popupOverlay").style.display = "none";
+
+        }
+
+    </script>
+
+</body>
+
+</html>
